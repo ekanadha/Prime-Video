@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prime-project
+  namespace: prime-project
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: prime-project
+
+  template:
+    metadata:
+      labels:
+        app: prime-project
+
+    spec:
+      containers:
+        - name: prime-project
+          image: 678524951201.dkr.ecr.ap-south-2.amazonaws.com/prime-project:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
